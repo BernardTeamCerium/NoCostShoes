@@ -261,7 +261,7 @@ h1, h2 { text-wrap: balance; }
   .brand__powered { font-size: 0.56rem; }
 }
 
-.nav { display: flex; align-items: center; gap: 1.6rem; }
+.nav { display: flex; align-items: center; gap: clamp(0.85rem, 1.4vw, 1.5rem); white-space: nowrap; }
 
 .nav__item { position: relative; }
 
@@ -1402,7 +1402,14 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1180px) and (min-width: 981px) {
+  .nav { gap: 0.6rem; }
+  .nav a, .nav__drop-btn { font-size: 0.85rem; }
+  .nav .btn { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+}
+
+/* the full menu no longer fits beside the logo below ~980px */
+@media (max-width: 980px) {
   .nav {
     position: fixed;
     inset: 0 0 auto 0;
@@ -1434,6 +1441,9 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .nav-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
   .nav-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+@media (max-width: 720px) {
 
   .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
