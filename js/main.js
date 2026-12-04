@@ -139,6 +139,22 @@
     });
   }
 
+  /* Ad slots: scale a creative down proportionally when its container is
+     narrower than the slot (same approach as quantummedicalsupply.com). */
+  function fitAds() {
+    document.querySelectorAll(".adslot[data-ad-w]").forEach(function (slot) {
+      var w = +slot.getAttribute("data-ad-w");
+      var h = +slot.getAttribute("data-ad-h");
+      var avail = slot.parentElement ? slot.parentElement.clientWidth : w;
+      var scale = Math.min(1, avail / w);
+      slot.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+      slot.style.marginBottom = scale < 1 ? (h * scale - h) + "px" : "";
+    });
+  }
+  window.addEventListener("load", fitAds);
+  window.addEventListener("resize", fitAds);
+  fitAds();
+
   /* Cookie / tracking consent (Google Consent Mode v2) — ported from
      quantummedicalsupply.com. Tracking stays denied until the visitor
      accepts; declining keeps analytics/ad storage off. */
